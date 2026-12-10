@@ -30,6 +30,8 @@ jobs:
     # runtime, whose NEON kernels only compile on ARM — so this MUST run on an
     # arm64 runner. The bundle is cached as a release asset; subsequent runs
     # skip the heavy transpile entirely.
+    # Skip transpilation for forks (ARM runners not available on free tier)
+    if: github.repository == 'geograms/eva'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
@@ -110,7 +112,7 @@ jobs:
     # Builds the Flutter demo chat app into an installable APK and attaches it to
     # the release. The model bundle is produced by the `transpile` job and
     # fetched from the release here (the APK build cross-compiles fine on x86).
-    needs: transpile
+    # For forks, skip transpile dependency (ARM runners not available on free tier).
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
